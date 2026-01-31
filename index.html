@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo IA - A Nova Era do Digital</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: #0f0f0f;
+            --green: #00ff88;
+            --green-dim: rgba(0, 255, 136, 0.1);
+            --gold: #FFD700;
+            --text-main: #ffffff;
+            --text-muted: #b0b0b0;
+            --accent: #bc13fe;
+            --danger: #ff0044;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        .oswald {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .highlight {
+            color: var(--green);
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(180deg, #090909 0%, #000 100%);
+            padding: 60px 0 100px;
+            border-bottom: 2px solid var(--green);
+            position: relative;
+        }
+
+        .warning-badge {
+            background: rgba(255, 0, 68, 0.15);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 8px 16px;
+            display: inline-block;
+            font-weight: 900;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            animation: pulse-border 2s infinite;
+        }
+
+        h1 {
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .sub-headline {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+
+        /* SIMULATOR */
+        .simulator-box {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.05);
+        }
+
+        .simulator-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #222;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            font-family: monospace;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .money-value {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4.5rem;
+            color: var(--green);
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+            font-weight: 700;
+        }
+
+        .live-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        /* SECTIONS */
+        .section-dark {
+            padding: 80px 0;
+            border-bottom: 1px solid #111;
+        }
+
+        .agitation-text {
+            font-size: 1.5rem;
+            line-height: 1.4;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .check-list {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .check-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .check-list i {
+            color: var(--green);
+            margin-top: 5px;
+        }
+
+        .check-list i.bad {
+            color: var(--danger);
+        }
+
+        /* MODULES */
+        .module-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-left: 4px solid #333;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .module-card:hover {
+            border-left-color: var(--green);
+            transform: translateX(10px);
+            background: #151515;
+        }
+
+        .module-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* OFFER */
+        .offer-box {
+            background: linear-gradient(145deg, #111, #0a0a0a);
+            border: 2px solid var(--green);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.1);
+        }
+
+        .price-tag {
+            font-size: 5rem;
+            font-family: 'Oswald', sans-serif;
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .cut-price {
+            text-decoration: line-through;
+            color: #666;
+            font-size: 1.5rem;
+        }
+
+        /* CTA BUTTON */
+        .btn-main {
+            background: var(--green);
+            color: #000;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            padding: 25px 50px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            width: 100%;
+            margin-top: 30px;
+            transition: 0.2s;
+            box-shadow: 0 10px 0 #009955;
+        }
+
+        .btn-main:hover {
+            transform: translateY(2px);
+            box-shadow: 0 8px 0 #009955;
+            background: #2aff9d;
+        }
+
+        .btn-main:active {
+            transform: translateY(10px);
+            box-shadow: none;
+        }
+
+        /* ANIMATIONS */
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes pulse-border {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 0, 68, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 0, 68, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 0, 68, 0);
+            }
+        }
+
+        /* RESPONSIVE DESIGN (PC & MOBILE) */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            /* General Mobile Tweaks */
+            body {
+                font-size: 0.95rem;
+                padding-bottom: 60px;
+                /* Space for sticky footer */
+            }
+
+            h1 {
+                font-size: 1.8rem;
+                line-height: 1.2;
+                margin-bottom: 15px;
+            }
+
+            .sub-headline {
+                font-size: 1rem;
+                margin-bottom: 30px;
+            }
+
+            /* Simulator Mobile */
+            .simulator-box {
+                padding: 20px 15px;
+            }
+
+            .money-value {
+                font-size: 3rem;
+            }
+
+            .simulator-header {
+                font-size: 0.75rem;
+                flex-direction: column;
+                gap: 5px;
+                align-items: center;
+            }
+
+            /* Sections Mobile */
+            .section-dark {
+                padding: 50px 0;
+            }
+
+            .agitation-text {
+                font-size: 1.1rem;
+            }
+
+            .highlight {
+                font-size: 1.5rem;
+            }
+
+            /* Modules Mobile */
+            .module-card {
+                padding: 20px;
+            }
+
+            .module-title {
+                font-size: 1.1rem;
+            }
+
+            /* Offer Mobile */
+            .offer-box {
+                padding: 40px 20px;
+            }
+
+            .price-tag {
+                font-size: 3.5rem;
+            }
+
+            .btn-main {
+                font-size: 1.2rem;
+                padding: 15px;
+                width: 100%;
+                white-space: normal;
+            }
+
+            .scarcity-footer {
+                font-size: 0.75rem;
+                padding: 12px;
+            }
+        }
+
+        .scarcity-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--danger);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-weight: 700;
+            z-index: 1000;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- STICKY FOOTER -->
+    <div class="scarcity-footer">
+        <i class="fa-solid fa-triangle-exclamation"></i> AS VAGAS ENCERRAM EM: <span id="timer">04:59</span>
+    </div>
+
+    <header>
+        <div class="container text-center">
+            <span class="warning-badge">ATENÇÃO: CONTEÚDO SENSÍVEL</span>
+
+            <h1>ENQUANTO VOCÊ TEM MEDO DA I.A., CRIANÇAS DE 15 ANOS ESTÃO FICANDO <span class="highlight">RICAS</span>
+                COM ELA.</h1>
+
+            <p class="sub-headline">
+                Pare de ser um espectador da maior transferência de riqueza da história humana.
+                Existe um protocolo obscuro que está colocando dinheiro no bolso de quem sabe apertar os botões certos.
+            </p>
+
+            <div class="simulator-box">
+                <div class="simulator-header">
+                    <span>STATUS: <span style="color: var(--green);">ATIVO</span></span>
+                    <span>SERVIDOR: BR-04</span>
+                </div>
+                <div class="text-center">
+                    <p
+                        style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: #555; margin-bottom: 10px;">
+                        Ganhos da Comunidade (Hoje)</p>
+                    <div class="money-value" id="money-display">R$ 14.502,30</div>
+
+                    <div
+                        style="margin-top: 20px; background: #0a0a0a; padding: 15px; border-radius: 8px; text-align: left; font-family: monospace; font-size: 0.85rem; height: 120px; overflow: hidden; position: relative;">
+                        <div id="log-container">
+                            <!-- JS will inject logs here -->
+                        </div>
+                        <div
+                            style="position: absolute; bottom: 0; left: 0; width: 100%; height: 50px; background: linear-gradient(transparent, #0a0a0a);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#payment" class="btn-main"
+                style="max-width: 500px; display: block; margin: 40px auto; text-decoration: none; color: black;">
+                QUERO ACESSAR O PROTOCOLO
+            </a>
+            <p style="font-size: 0.8rem; color: #666;">Acesso imediato e anônimo.</p>
+        </div>
+    </header>
+
+    <section class="section-dark">
+        <div class="container text-center">
+            <h2 class="oswald" style="font-size: 2.5rem; margin-bottom: 40px;">VOCÊ FOI ENGANADO PELOS "GURUS"</h2>
+            <div class="agitation-text" style="color: #ddd;">
+                <p style="margin-bottom: 20px;">
+                    Eles te venderam a ideia de que I.A. é sobre escrever textinho no ChatGPT ou criar imagem bonitinha
+                    no Midjourney.
+                    <span style="color: var(--danger); font-weight: bold;">ISSO É MENTIRA.</span>
+                </p>
+                <p>
+                    Isso é passatempo. Brinquedo.
+                    Enquanto você brinca de 'prompts', existe uma elite silenciosa usando I.A. para uma única coisa:
+                    <br><br>
+                    <span class="highlight" style="font-size: 2rem; font-weight: 900;">ESCALAR LUCRO.</span>
+                </p>
+            </div>
+
+            <ul class="check-list">
+                <li>
+                    <i class="fa-solid fa-xmark bad"></i>
+                    <span>Você <strong>NÃO</strong> precisa aparecer em vídeos.</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-xmark bad"></i>
+                    <span>Você <strong>NÃO</strong> precisa criar conteúdo todo dia.</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-xmark bad"></i>
+                    <span>Você <strong>NÃO</strong> precisa ser um gênio da programação.</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    <span>Você só precisa configurar o <strong>Protocolo</strong> uma vez.</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section-dark" style="background: #080808;">
+        <div class="container">
+            <h2 class="text-center oswald highlight" style="margin-bottom: 50px;">O QUE TEM DENTRO DA CAIXA PRETA?</h2>
+
+            <div class="module-card">
+                <div class="module-title">
+                    <span style="color: var(--green);">01.</span> A MINERAÇÃO AUTOMÁTICA
+                </div>
+                <p class="text-muted">
+                    Como configurar agentes de I.A. para encontrarem oportunidades de lucro em redes sociais 24h por
+                    dia.
+                    Eles trabalham enquanto você dorme.
+                </p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-title">
+                    <span style="color: var(--green);">02.</span> COPYWRITING SINTÉTICO
+                </div>
+                <p class="text-muted">
+                    Use a I.A. para escrever ofertas tão persuasivas que é quase ilegal usar.
+                    Textos que vendem gelo para esquimó, gerados em segundos.
+                </p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-title">
+                    <span style="color: var(--green);">03.</span> A MÁQUINA DE VENDAS INVISÍVEL
+                </div>
+                <p class="text-muted">
+                    Setup completo de uma estrutura de vendas que roda sozinha. Sem funcionários. Sem dor de cabeça.
+                    Margem de lucro brutal.
+                </p>
+            </div>
+
+            <div class="module-card" style="border-left-color: var(--gold); background: rgba(255, 215, 0, 0.05);">
+                <div class="module-title">
+                    <i class="fa-solid fa-lock" style="color: var(--gold);"></i>
+                    <span style="color: var(--gold);">BÔNUS: COMUNIDADE ALPHA</span>
+                </div>
+                <p class="text-muted">
+                    Acesso vitalício ao nosso grupo privado onde compartilhamos os "hacks" que as plataformas tentam
+                    derrubar.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-dark" id="payment">
+        <div class="container">
+            <div class="offer-box">
+                <h3 class="oswald" style="font-size: 2rem; margin-bottom: 20px;">O PREÇO DA SUA LIBERDADE</h3>
+                <p style="margin-bottom: 30px; font-size: 1.1rem;">
+                    Quanto vale ter uma máquina imprimindo dinheiro para você?
+                </p>
+
+                <div class="cut-price">R$ 997,00</div>
+                <div class="price-tag">R$ 97,00</div>
+                <p class="text-muted">Pagamento Único. Acesso Vitalício.</p>
+
+                <button class="btn-main" onclick="startCheckout()">
+                    QUERO LARGAR MEU EMPREGO
+                </button>
+
+                <div
+                    style="margin-top: 30px; display: flex; justify-content: center; gap: 20px; color: #555; font-size: 0.9rem;">
+                    <span><i class="fa-solid fa-shield"></i> Compra Segura</span>
+                    <span><i class="fa-solid fa-bolt"></i> Entrega Imediata</span>
+                    <span><i class="fa-regular fa-calendar"></i> 7 Dias de Garantia</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // SIMULATOR LOGIC
+        const moneyDisplay = document.getElementById('money-display');
+        const logContainer = document.getElementById('log-container');
+        let currentMoney = 14502.30;
+
+        const names = ['Pedro S.', 'Ana K.', 'João M.', 'Lucas R.', 'Marcos T.', 'Julia B.', 'Fernando A.'];
+        const actions = [
+            'sacou R$ 150,00',
+            'fez uma venda de R$ 97,00',
+            'ativou um novo agente',
+            'recebeu comissão de R$ 45,90',
+            'fez R$ 300,00 hoje'
+        ];
+
+        function outputLog(text) {
+            const el = document.createElement('div');
+            el.style.marginBottom = '8px';
+            el.style.color = '#00ff88';
+            el.innerHTML = `<span style="color: #444;">[${new Date().toLocaleTimeString()}]</span> ${text}`;
+            logContainer.prepend(el);
+            if (logContainer.children.length > 5) logContainer.lastChild.remove();
+        }
+
+        function updateSimulator() {
+            if (Math.random() > 0.4) {
+                const randomVal = (Math.random() * 50) + 10;
+                currentMoney += randomVal;
+                moneyDisplay.innerText = currentMoney.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                moneyDisplay.style.color = '#fff';
+                setTimeout(() => moneyDisplay.style.color = '#00ff88', 200);
+
+                const name = names[Math.floor(Math.random() * names.length)];
+                const action = actions[Math.floor(Math.random() * actions.length)];
+                outputLog(`${name} ${action}`);
+            }
+        }
+
+        setInterval(updateSimulator, 2000);
+
+        // TIMER LOGIC
+        let time = 300; // 5 minutes
+        const timerEl = document.getElementById('timer');
+        setInterval(() => {
+            if (time > 0) {
+                time--;
+                const m = Math.floor(time / 60).toString().padStart(2, '0');
+                const s = (time % 60).toString().padStart(2, '0');
+                timerEl.innerText = `${m}:${s}`;
+            }
+        }, 1000);
+
+        // CHECKOUT MOCK
+        function startCheckout() {
+            const btn = document.querySelector('.btn-main');
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> PROCESSANDO...';
+            setTimeout(() => {
+                alert('Redirecionando para o Gateway de Pagamento Seguro...');
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>
